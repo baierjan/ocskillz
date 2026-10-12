@@ -30,8 +30,9 @@ An explicit value equal to the default is indistinguishable from an omitted valu
 ## Agent behavior
 
 - `code-reviewer` and `planner` are selectable primary agents.
-- `refactor` is subagent-only. Ask a primary agent to launch `refactor` through the `subagent` tool.
-- Plugin-registered commands cannot declare V2's file-based `subagent` behavior. They execute a callback and may switch only to a primary-capable agent, so no bundled command targets `refactor`.
+- `refactor`, `debugger`, `docs-writer`, `test-runner` and `test-writer` are subagent-only. Ask a primary agent to launch them through the `subagent` tool.
+- `docs-writer` can edit only `*.md`, `*.mdx` and `*.rst` files; `test-runner` cannot edit at all.
+- Plugin-registered commands cannot declare V2's file-based `subagent` behavior. They execute a callback and may switch only to a primary-capable agent, so no bundled command targets a subagent-only agent.
 - The planner treats project files as read-only. It reads and writes plan Markdown only under `~/.opencode/plan/`, and changes beads state (`.beads/`) only through `br`, which it may run without prompting. It uses `br` only when the project already has `.beads/`; `br init` is denied.
 
 ## Migrating configuration
@@ -70,4 +71,4 @@ For direct inspection, start OpenCode in a project whose configuration loads the
 opencode debug agents
 ```
 
-Confirm that `code-reviewer` and `planner` report `primary`, while `refactor` reports `subagent`.
+Confirm that `code-reviewer` and `planner` report `primary`, while the other five report `subagent`.
